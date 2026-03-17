@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+
+<body>
+    <center>
+        <h2>Job Application Form</h2>
+    </center>
+
+    <form action="/submit" id="form" method="POST">
+        <fieldset>
+            <legend>Basic Detail</legend>
+            <table>
+                <tr>
+                    <td><label for="fname">First Name</label></td>
+                    <td>
+                        <input type="text" name="fname" id="fname" ">
+                    </td>
+                    <td><label for="lname">Last Name</label></td>
+                    <td><input type="text" name="lname" id="lname" ></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="fnameError"></span></td>
+                    <td colspan="2"><span class="error" id="lnameError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="designation">Designation</label></td>
+                    <td><input type="text" name="designation" id="designation" >
+                    </td>
+                    <td><label for="address1">Address 1</label></td>
+                    <td><input type="text" name="address1" id="address1" ></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="designationError"></span></td>
+                    <td colspan="2"><span class="error" id="address1Error"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email</label></td>
+                    <td><input type="text" name="email" id="email" ></td>
+                    <td><label for="address2">Address 2 (Optional)</label></td>
+                    <td><input type="text" name="address2" id="address2" ></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="emailError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="phone">Phone Number</label></td>
+                    <td><input type="text" name="phone" id="phone"></td>
+                    <td><label for="city">City</label></td>
+                    <td><input type="text" name="city" id="city"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="phoneError"></span></td>
+                    <td colspan="2"><span class="error" id="cityError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="state">State</label></td>
+                    <td>
+                        <select name="state" id="state">
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharastra">Maharastra</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="gender">Gender</label></td>
+                    <td><input type="radio" name="gender" value="Male" checked>Male
+                        <input type="radio" name="gender" value="Female">Female
+                    </td>
+                    <td><label for="zipcode">Zip Code</label></td>
+                    <td><input type="text" name="zipcode" id="zipcode"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="zipcodeError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="relation">Relationship Status</label></td>
+                    <td>
+                        <select name="relationship_status" id="relation">
+                            <option value="single" selected>Single</option>
+                            <option value="married">Married</option>
+                        </select>
+                    </td>
+                    <td><label for="dob">Date Of Birth</label></td>
+                    <td><input type="date" name="dob" id="dob"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="dobError"></span></td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Education Detail</legend>
+            <table>
+                <tr>
+                    <td colspan="8" style="text-align:right;">
+                        <input type="button" value="+" onclick="addEducation()">
+                        <input type="button" value="-" onclick="removeEducation()">
+                    </td>
+                </tr>
+                <tbody id="education">
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Work Experience</legend>
+            <table>
+                <tr>
+                    <td colspan="8" style="text-align:right;">
+                        <input type="button" value="+" onclick="addRow()">
+                        <input type="button" value="-" onclick="removeRow()">
+                    </td>
+                </tr>
+                <tbody id="experience">
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <table>
+            <tr>
+                <td>
+                    <fieldset>
+                        <legend>Language Known</legend>
+                        <table id="languages"></table>
+                    </fieldset>
+                </td>
+                <td>
+                    <fieldset>
+                        <legend>Technologies You Know</legend>
+                        <table id="technologies"></table>
+                    </fieldset>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <fieldset>
+            <legend>Reference Contact</legend>
+            <table>
+                <tr>
+                    <td colspan="8" style="text-align:right;">
+                        <input type="button" value="+" onclick="addContact()">
+                        <input type="button" value="-" onclick="removeContact()">
+                    </td>
+                </tr>
+                <tbody id="contacts">
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Preferences</legend>
+            <table>
+                <tr>
+                    <td><label for="location">Preferred Location</label></td>
+                    <td>
+                        <select name="location" id="location" multiple size="4">
+                        </select>
+                    </td>
+                    <td><label for="notice_period">Notice Period</label></td>
+                    <td><input type="text" name="notice_period" id="notice_period"></td>
+                    <td><label for="department">Department</label></td>
+                    <td>
+                        <select name="department" id="department">
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="notice_periodError"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="expected_ctc">Expected CTC</label>
+                        <input type="text" name="expected_ctc" id="expected_ctc">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <span class="error" id="expected_ctcError"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="current_ctc">Current CTC</label>
+                        <input type="text" name="current_ctc" id="current_ctc">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <span class="error" id="current_ctcError"></span>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+
+        <div id="set_reset">
+            <input type="submit" value="Submit" id="submit">
+            <input type="reset" value="Reset" id="reset" onclick="confirmReset()">
+        </div>
+
+    </form>
+    <script src="/javascript/script.js"> </script>
+</body>
+
+</html>

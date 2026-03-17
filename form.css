@@ -1,0 +1,38 @@
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        td {
+            padding: 6px 20px;
+            vertical-align: top;
+        }
+
+        .btn-row td {
+            text-align: right;
+        }
+
+        #buttons {
+            text-align: right;
+        }
+
+        #set_reset {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #submit,
+        #reset {
+            font-size: x-large;
+            margin: 0 10px;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.85em;
+            display: none;
+        }
+
+        fieldset {
+            margin-bottom: 10px;
+        }

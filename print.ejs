@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+
+<body>
+    <center>
+        <h2>Job Application Form Update</h2>
+    </center>
+
+    <form  id="print_form">
+        <fieldset>
+            <legend>Basic Detail</legend>
+            <table>
+                <tr>
+                    <td><label for="fname">First Name</label></td>
+                    <td>
+                        <input type="text" name="fname" id="fname" value="<%= applicant.first_name %>" disabled>
+                    </td>
+                    <td><label for="lname">Last Name</label></td>
+                    <td><input type="text" name="lname" id="lname" value="<%= applicant.last_name %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="fnameError"></span></td>
+                    <td colspan="2"><span class="error" id="lnameError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="designation">Designation</label></td>
+                    <td><input type="text" name="designation" id="designation" value="<%= applicant.designation %>" disabled>
+                    </td>
+                    <td><label for="address1">Address 1</label></td>
+                    <td><input type="text" name="address1" id="address1" value="<%= applicant.address1 %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="designationError"></span></td>
+                    <td colspan="2"><span class="error" id="address1Error"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email</label></td>
+                    <td><input type="text" name="email" id="email" value="<%= applicant.email %>" disabled></td>
+                    <td><label for="address2">Address 2 (Optional)</label></td>
+                    <td><input type="text" name="address2" id="address2" value="<%= applicant.address2 %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="emailError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="phone">Phone Number</label></td>
+                    <td><input type="text" name="phone" id="phone" value="<%= applicant.phone %>" disabled></td>
+                    <td><label for="city">City</label></td>
+                    <td><input type="text" name="city" id="city" value="<%= applicant.city %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><span class="error" id="phoneError"></span></td>
+                    <td colspan="2"><span class="error" id="cityError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="state">State</label></td>
+                    <td>
+                        <select name="state" id="state" disabled>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharastra">Maharastra</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="gender">Gender</label></td>
+                    <td><input type="radio" name="gender" value="Male" checked disabled>Male
+                        <input type="radio" name="gender" value="Female" disabled>Female
+                    </td>
+                    <td><label for="zipcode">Zip Code</label></td>
+                    <td><input type="text" name="zipcode" id="zipcode" value="<%= applicant.zipcode %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="zipcodeError"></span></td>
+                </tr>
+
+                <tr>
+                    <td><label for="relation">Relationship Status</label></td>
+                    <td>
+                        <select name="relationship_status" id="relation" value="<%= applicant.relationship %>" disabled>
+                            <option value="single" selected>Single</option>
+                            <option value="married">Married</option>
+                        </select>
+                    </td>
+                    <td><label for="dob">Date Of Birth</label></td>
+                    <td><input type="date" name="dob" id="dob" value="<%= applicant.birth_date %>" disabled></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="dobError"></span></td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Education Detail</legend>
+            <table>
+                <tbody id="education">
+                    <% education.forEach(edu=> { %>
+                        <tr>
+                            <td><label>Course</label><br><input type="text" name='course[]' id="course_${n}"
+                                    value="<%= edu.course_name %>" disabled></td>
+                            <td><label>Passing Year</label><br><input type="text" name="passing_year[]"
+                                    id="passing_year_${n}" value="<%= edu.passing_year %>" disabled></td>
+                            <td><label>University/Board</label><br><input type="text" name="university[]"
+                                    id="university_${n}" value="<%= edu.board_university %>" disabled></td>
+                            <td><label>Result</label><br><input type="text" name="result[]" id="result_${n}"
+                                    value="<%= edu.result %>" disabled></td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Work Experience</legend>
+            <table>
+                <tbody id="experience">
+                    <% work.forEach(work=> { %>
+                        <tr>
+                            <td><label>Company Name</label><br><input type="text" name="company_name[]"
+                                    id="company_name_${n}" value="<%= work.company_name %>" disabled></td>
+                            <td><label>Designation</label><br><input type="text" name="designation[]"
+                                    id="designation_${n}" value="<%= work.work_designation %>" disabled></td>
+                            <td><label>From</label><br><input type="date" name="from[]" id="from_${n}"
+                                    value="<%= new Date(work.work_from - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0]%>" disabled>
+                            </td>
+                            <td><label>To</label><br><input type="date" name="to[]" id="to_${n}"
+                                    value="<%= new Date(work.work_to - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0]%>" disabled>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <table>
+            <tr>
+                <td>
+                    <fieldset>
+                        <legend>Language Known</legend>
+                        <table id="languages">
+                        </table>
+                    </fieldset>
+                </td>
+                <td>
+                    <fieldset>
+                        <legend>Technologies You Know</legend>
+                        <table id="technologies"></table>
+                    </fieldset>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <fieldset>
+            <legend>Reference Contact</legend>
+            <table>
+                <tbody id="contacts">
+                    <% references.forEach(reference=> { %>
+                        <tr>
+                            <td><label>Name</label><br><input type="text" name="name[]" id="name_${n}" value="<%= reference.reference_name %>" disabled></td>
+                            <td><label>Contact Number</label><br><input type="text" name="number[]" id="number_${n}" value="<%= reference.contact_number %>" disabled></td>
+                            <td><label>Relation</label><br><input type="text" name="relation[]" id="relation_${n}" value="<%= reference.relation %>" disabled></td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Preferences</legend>
+            <table>
+                <tr>
+                    <td><label for="location">Preferred Location</label></td>
+                    <td>
+                        <select name="location" id="location" multiple size="4">
+                        </select>
+                    </td>
+                    <td><label for="notice_period">Notice Period</label></td>
+                    <td><input type="text" name="notice_period" id="notice_period" value="<%= preferences.notice_period %>" disabled></td>
+                    <td><label for="department">Department</label></td>
+                    <td>
+                        <select name="department" id="department" disabled>
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="2"><span class="error" id="notice_periodError"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="expected_ctc">Expected CTC</label>
+                        <input type="text" name="expected_ctc" id="expected_ctc" value="<%= preferences.expected_ctc %>" disabled>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <span class="error" id="expected_ctcError"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="current_ctc">Current CTC</label>
+                        <input type="text" name="current_ctc" id="current_ctc" value="<%= preferences.current_ctc %>" disabled>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <span class="error" id="current_ctcError"></span>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+
+        <div id="set_reset">
+            <button onclick="print()"> Print </button>
+        </div>
+
+    </form>
+    <!-- <script src="/javascript/script.js"> </script> -->
+    <script src="/javascript/print.js"> </script>
+</body>
+
+</html>

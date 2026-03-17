@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicant List</title>
+    <link rel="stylesheet" href="/css/display.css">
+</head>
+<body class="p-5">
+    <div class="container">
+        <h2>Job Applicants</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Gender</th>
+                    <th>Zipcode</th>
+                    <th>Relationship</th>
+                    <th>Birth_date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% applicants.forEach(app => { %>
+                    <tr>
+                        <td><%= app.applicant_id %></td>
+                        <td><%= app.first_name %> <%= app.last_name %></td>
+                        <td><%= app.email %></td>
+                        <td><%= app.address1 %></td>
+                        <td><%= app.phone %></td>
+                        <td><%= app.city %></td>
+                        <td><%= app.state %></td>
+                        <td><%= app.gender %></td>
+                        <td><%= app.zipcode %></td>
+                        <td><%= app.relationship %></td>
+                        <td><%= app.birth_date.toLocaleString().split(',')[0] %></td>
+                        <td>
+                            <a href="/edit/<%= app.applicant_id %>" class="btn btn-warning btn-sm">Update</a>
+                            <a href="/print/<%= app.applicant_id %>" class="btn btn-danger btn-sm">View</a>
+                            <a href="/delete/<%= app.applicant_id %>" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Delete</a>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
